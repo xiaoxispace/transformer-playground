@@ -140,8 +140,8 @@ def train(
 
 if __name__ == "__main__":
   parser = argparse.ArgumentParser(
-                  prog='shakespeare-training',
-                  description='pretrain shakespeare transformer')
+                  prog='transformer-training',
+                  description='pretrain transformer transformer')
   parser.add_argument('-e', '--epochs', default=100, type=int)
   parser.add_argument('--tokenizer-path', type=str)
   parser.add_argument('--dataset-paths', nargs='+', type=str)
