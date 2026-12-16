@@ -168,8 +168,8 @@ Similarly, `ctx64-dcdr1` suggests the model context (`block_size`) is 64, the nu
 This project uses early modern English dramatic texts from the following sources:
 
 - **Folger Shakespeare Library:** Shakespeare's plays were obtained from [Folger Shakespeare Library's digital text collection](https://www.folger.edu/explore/shakespeares-works/download/). I gratefully acknowledge the Folger Shakespeare Library and the editors of Folger Digital Texts for providing authoritative, machine-readable editions of Shakespeare's works.
-- **Early Modern English Drama (EMED)**: A digital anthology administered by the Folger Institute and Folger Shakespeare Library. I acknowledge EMED for providing access to the SHC corpus files through its corpus download platform.
 - **Shakespeare His Contemporaries (SHC):** A digital text corpus led by Martin Mueller at Northwestern University. I gratefully acknowledge the SHC project and its contributors for making the corpus available for research and educational use.
+- **Early Modern English Drama (EMED)**: A digital anthology administered by the Folger Institute and Folger Shakespeare Library. I acknowledge EMED for providing access to the SHC corpus files through its corpus download platform.
 
 The source texts were processed for Transformer-based language-model training. For details, refer to the comments of the preprocessor classes: 
 - For processing on the Shakespeare's texts, the processing is documented in `ShakespearePlayDatasetPreprocessor`
