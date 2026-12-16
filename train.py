@@ -199,6 +199,9 @@ if __name__ == "__main__":
   print("  CUDA device count: ", torch.cuda.device_count())
   print("  CUDA available: ", torch.cuda.is_available())
 
+  print("Save model right after initialization.")
+  make_model_saver(config, tokenizer, run_name=run_name)(model, "init")
+
   criterion = nn.CrossEntropyLoss()
   optimizer = optim.Adam(model.parameters(), lr=learning_rate)
   model = train(
