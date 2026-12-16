@@ -1,6 +1,6 @@
 ---
 name: Task
-about: Actionable items w.o. code changes (or very little code changes)
+about: Actionable items w.o. code changes (or w. very little code changes)
 title: ''
 labels: ''
 assignees: ''
