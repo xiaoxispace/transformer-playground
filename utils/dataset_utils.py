@@ -42,6 +42,9 @@ def prepare_dataset_loader(dataset_paths, tokenizer, train_end, val_end, block_s
   training_set_tensors, val_set_tensors, test_set_tensors = load_and_combine_dataset_tensors(
     dataset_paths, tokenizer, train_end, val_end
   )
+  train_set_num_of_tokens = len(training_set_tensors)
+  val_set_num_of_tokens = len(val_set_tensors)
+  test_set_num_of_tokens = len(test_set_tensors)
   train_dataset = LanguageModelingDataset(training_set_tensors, block_size)
   val_dataset = LanguageModelingDataset(val_set_tensors, block_size)
   test_dataset = LanguageModelingDataset(test_set_tensors, block_size)
@@ -49,4 +52,4 @@ def prepare_dataset_loader(dataset_paths, tokenizer, train_end, val_end, block_s
   train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
   val_loader = DataLoader(val_dataset, batch_size=batch_size, shuffle=False)
   test_loader = DataLoader(test_dataset, batch_size=batch_size, shuffle=False)
-  return train_loader, val_loader, test_loader
+  return train_loader, val_loader, test_loader, train_set_num_of_tokens, val_set_num_of_tokens, test_set_num_of_tokens
