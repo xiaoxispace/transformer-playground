@@ -6,9 +6,9 @@ config = {
   # model parameters
   "block_size": 256,
   "batch_size": 256,
-  "dmodel": 256,
+  "dmodel": 64,
   "dropout": 0.1,
-  "num_of_decoder_layers": 3,
+  "num_of_decoder_layers": 2,
   "num_of_encoder_layers": 3,
   "num_of_heads": 4,
   "decoder_only": True,
