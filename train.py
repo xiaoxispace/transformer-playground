@@ -141,8 +141,8 @@ def train(
 
 if __name__ == "__main__":
   parser = argparse.ArgumentParser(
-                  prog='shakespeare-training',
-                  description='pretrain shakespeare transformer')
+                  prog='transformer-training',
+                  description='pretrain transformer transformer')
   parser.add_argument('-e', '--epochs', default=100, type=int)
   parser.add_argument('--tokenizer-path', type=str)
   parser.add_argument('--dataset-paths', nargs='+', type=str)
@@ -186,17 +186,26 @@ if __name__ == "__main__":
   print("Loading tokenizer done.")
 
   print("Preparing dataset loader ...")
-  train_loader, val_loader, test_loader = prepare_dataset_loader(dataset_paths, tokenizer, train_end, val_end, block_size, batch_size, seed=seed)
+  train_loader, val_loader, test_loader, train_set_num_of_tokens, val_set_num_of_tokens, test_set_num_of_tokens = prepare_dataset_loader(dataset_paths, tokenizer, train_end, val_end, block_size, batch_size, seed=seed)
+  print(f"  Training set num of tokens: {train_set_num_of_tokens}")
+  print(f"  Validation set num of tokens: {val_set_num_of_tokens}")
+  print(f"  Test set num of tokens: {test_set_num_of_tokens}")
   print("Dataset loader ready.")
 
   model = Transformer(**extract_model_config(config)).to(device)
   config_display = {k: str(v) for k, v in config.items()}
+  train_token_to_model_params_ratio = train_set_num_of_tokens / model.count_trainable_parameters()
   print("Model trainable parameters: ", model.count_trainable_parameters())
-  print(f"Mixed precision enabled: {use_bf16}")
-  print("CUDA device count: ", torch.cuda.device_count())
-  print("CUDA available: ", torch.cuda.is_available())
-  print("Config: ", json.dumps(config_display, indent=2))
+  print("  Train tokens to model params ratio: ",  train_token_to_model_params_ratio)
+  print("Hyperparameters: ", json.dumps(config_display, indent=2))
   print("Epochs: ", epochs)
+  print("Device config:")
+  print(f"  Mixed precision enabled: {use_bf16}")
+  print("  CUDA device count: ", torch.cuda.device_count())
+  print("  CUDA available: ", torch.cuda.is_available())
+
+  print("Save model right after initialization.")
+  make_model_saver(config, tokenizer, run_name=run_name)(model, "init")
 
   criterion = nn.CrossEntropyLoss()
   optimizer = optim.Adam(model.parameters(), lr=learning_rate)

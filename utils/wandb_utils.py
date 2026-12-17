@@ -17,7 +17,7 @@ def setup_wandb(config, enable_wandb, dataset_names):
   wandb_config["datasets"] = dataset_names
   if enable_wandb:
     wandb.init(
-      project="shakespeare-transformer",
+      project="transformer-playground",
       config=wandb_config
     )
     run_name = wandb.run.name
