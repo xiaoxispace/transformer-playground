@@ -1,0 +1,18 @@
+{
+  "block_size": 256,
+  "batch_size": 256,
+  "dmodel": 64,
+  "dropout": 0.1,
+  "num_of_decoder_layers": 2,
+  "num_of_encoder_layers": 3,
+  "num_of_heads": 4,
+  "decoder_only": true,
+  "cuda_available": true,
+  "device": "cuda",
+  "learning_rate": 0.0003,
+  "tokenizer": "char",
+  "bpe_vocab_threshold": 500,
+  "train_end": 0.7,
+  "val_end": 0.9,
+  "vocab_size": 115
+}
